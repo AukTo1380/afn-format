@@ -35,3 +35,12 @@ test('invalid input throws', () => {
   assert.throws(() => formatAFN(Infinity), TypeError);
   assert.throws(() => formatAFN(1, { decimals: 9 }), RangeError);
 });
+test('numbers that JavaScript prints with an exponent', () => {
+  assert.equal(formatAFN(1e-7, { unit: 'none' }), '0');
+  assert.equal(formatAFN(0.00000051, { decimals: 6, unit: 'none' }), '0.000001');
+  assert.equal(formatAFN(1e21, { unit: 'none' }), '1,000,000,000,000,000,000,000');
+  assert.equal(formatAFN(-1.5e21, { unit: 'none' }), '-1,500,000,000,000,000,000,000');
+});
+test('separator is plain text', () => {
+  assert.equal(formatAFN(1234567, { sep: '$&', unit: 'none' }), '1$&234$&567');
+});
