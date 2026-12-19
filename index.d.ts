@@ -11,3 +11,6 @@ export interface FormatAFNOptions {
 
 /** Format an AFN amount without floating-point errors. Throws TypeError or RangeError on bad input. */
 export function formatAFN(value: number | string, opts?: FormatAFNOptions): string;
+
+/** Read a typed amount ('۱٬۲۵۰ افغانی') and return a plain decimal string ('1250'). Throws TypeError on bad input. */
+export function parseAFN(text: string | number): string;
