@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { formatAFN } from './index.js';
+import { formatAFN, parseAFN } from './index.js';
 
 test('basic integer formatting', () => {
   assert.equal(formatAFN(1250000), '1,250,000 افغانی');
@@ -43,4 +43,21 @@ test('numbers that JavaScript prints with an exponent', () => {
 });
 test('separator is plain text', () => {
   assert.equal(formatAFN(1234567, { sep: '$&', unit: 'none' }), '1$&234$&567');
+});
+test('parseAFN reads what people type', () => {
+  assert.equal(parseAFN('۱٬۲۵۰٬۰۰۰ افغانی'), '1250000');
+  assert.equal(parseAFN('1,250.50 AFN'), '1250.50');
+  assert.equal(parseAFN('؋ ۵۰۰'), '500');
+  assert.equal(parseAFN('۱۲٫۵'), '12.5');
+  assert.equal(parseAFN('007'), '7');
+  assert.equal(parseAFN('-0'), '0');
+  assert.equal(parseAFN('-25'), '-25');
+});
+test('parseAFN rejects unclear input', () => {
+  for (const bad of ['', 'abc', '1,25', '12,34,567', '1.2.3', '--5', '5-']) assert.throws(() => parseAFN(bad), TypeError, bad);
+});
+test('parseAFN reads back formatAFN', () => {
+  for (const v of ['0', '999', '1234567', '-2500', '9007199254740993']) {
+    assert.equal(parseAFN(formatAFN(v, { digits: 'fa' })), v);
+  }
 });
