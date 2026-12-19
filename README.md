@@ -49,5 +49,9 @@ Pass big or exact amounts as **strings**. Invalid input throws a `TypeError`.
 npm test
 ```
 
+## Contributing
+
+Help is welcome, also in Dari or Persian. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 MIT
