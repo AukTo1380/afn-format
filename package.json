@@ -5,8 +5,35 @@
   "type": "module",
   "main": "index.js",
   "exports": "./index.js",
-  "scripts": { "test": "node --test" },
-  "keywords": ["afghani", "afn", "afghanistan", "currency", "money", "format", "persian", "dari"],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "afghani",
+    "afn",
+    "afghanistan",
+    "currency",
+    "money",
+    "format",
+    "persian",
+    "dari"
+  ],
   "license": "MIT",
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "Hussain (https://github.com/AukTo1380)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AukTo1380/afn-format.git"
+  },
+  "homepage": "https://github.com/AukTo1380/afn-format#readme",
+  "bugs": {
+    "url": "https://github.com/AukTo1380/afn-format/issues"
+  },
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ]
 }
