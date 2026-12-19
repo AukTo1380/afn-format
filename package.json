@@ -1,0 +1,12 @@
+{
+  "name": "afn-format",
+  "version": "1.0.0",
+  "description": "Format Afghan afghani (AFN) amounts safely, without floating-point errors. Persian or English digits. Zero dependencies.",
+  "type": "module",
+  "main": "index.js",
+  "exports": "./index.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["afghani", "afn", "afghanistan", "currency", "money", "format", "persian", "dari"],
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}
