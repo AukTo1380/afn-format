@@ -60,3 +60,23 @@ export function formatAFN(value, opts = {}) {
   else if (unit === 'en') out += ' AFN';
   return out;
 }
+
+/**
+ * Read an amount typed by a person and return a plain decimal string, e.g. '1250000.5'.
+ * Accepts Persian, Arabic-Indic or English digits, thousand separators (, ، ٬),
+ * the Persian decimal sign (٫) and an optional unit (افغانی, AFN, ؋).
+ * Returns a string, not a number, so no precision is lost. Throws TypeError on bad input.
+ */
+export function parseAFN(text) {
+  const s = toEn(text)
+    .replace(/[\u200c\u200e\u200f]/g, '')
+    .replace(/افغانی|AFN|؋/gi, '')
+    .replace(/٫/g, '.')
+    .replace(/[،٬]/g, ',')
+    .trim();
+  const m = /^(-?)(\d+|\d{1,3}(?:,\d{3})+)(\.\d+)?$/.exec(s);
+  if (!m) throw new TypeError(`Not a valid amount: ${text}`);
+  const int = m[2].replace(/,/g, '').replace(/^0+(?=\d)/, '');
+  const value = int + (m[3] ?? '');
+  return m[1] && /[1-9]/.test(value) ? '-' + value : value;
+}
