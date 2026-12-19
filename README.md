@@ -11,7 +11,7 @@ Format Afghan afghani (AFN) amounts **safely**: no floating-point errors, Persia
 
 ## Install
 ```bash
-npm install afn-format
+npm install github:AukTo1380/afn-format
 ```
 
 ## Use
