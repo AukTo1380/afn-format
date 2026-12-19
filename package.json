@@ -4,7 +4,12 @@
   "description": "Format Afghan afghani (AFN) amounts safely, without floating-point errors. Persian or English digits. Zero dependencies.",
   "type": "module",
   "main": "index.js",
-  "exports": "./index.js",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
   "scripts": {
     "test": "node --test"
   },
@@ -33,7 +38,9 @@
   },
   "files": [
     "index.js",
+    "index.d.ts",
     "README.md",
     "LICENSE"
-  ]
+  ],
+  "types": "./index.d.ts"
 }
