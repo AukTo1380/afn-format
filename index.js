@@ -7,6 +7,18 @@ const toEn = (s) =>
     .replace(/[٠-٩]/g, (d) => String(AR.indexOf(d)));
 const toFa = (s) => s.replace(/[0-9]/g, (d) => FA[d]);
 
+// 1e-7 -> '0.0000001', 1e21 -> '1000000000000000000000'
+function plainNumber(n) {
+  const m = /^(-?)(\d+)(?:\.(\d+))?e([+-]\d+)$/.exec(String(n));
+  if (!m) return String(n);
+  const [, sign, int, frac = '', exp] = m;
+  const digits = int + frac;
+  const point = int.length + Number(exp);
+  if (point <= 0) return `${sign}0.${'0'.repeat(-point)}${digits}`;
+  if (point >= digits.length) return sign + digits.padEnd(point, '0');
+  return `${sign}${digits.slice(0, point)}.${digits.slice(point)}`;
+}
+
 /**
  * Format an AFN amount.
  * Amounts are handled as decimal strings (BigInt), never as floating point,
@@ -27,7 +39,7 @@ export function formatAFN(value, opts = {}) {
   if (typeof value === 'number' && !Number.isFinite(value)) {
     throw new TypeError('value must be a finite number');
   }
-  const s = toEn(value).trim();
+  const s = typeof value === 'number' ? plainNumber(value) : toEn(value).trim();
   const m = /^(-?)(\d+)(?:\.(\d+))?$/.exec(s);
   if (!m) throw new TypeError(`Not a valid amount: ${value}`);
   const [, sign, intPart, fracRaw = ''] = m;
@@ -39,7 +51,7 @@ export function formatAFN(value, opts = {}) {
   let str = n.toString().padStart(decimals + 1, '0');
   let i = decimals ? str.slice(0, -decimals) : str;
   const f = decimals ? str.slice(-decimals) : '';
-  i = i.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+  i = i.replace(/\B(?=(\d{3})+(?!\d))/g, () => sep);
 
   let out = i + (f ? '.' + f : '');
   if (n !== 0n && sign) out = '-' + out;
